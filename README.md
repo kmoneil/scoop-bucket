@@ -89,18 +89,38 @@ through Scoop's shims. To run zigvet as a `zig build lint` step instead, a
 project fetches it as a Zig package; its README has
 [the step](https://github.com/kmoneil/zigvet#use-it-in-a-build).
 
+## `chartshot`
+
+Draws a chart described in JSON as a PNG or SVG file, or as a link that draws
+it wherever it is opened, through [charts.littleguy.dev](https://charts.littleguy.dev).
+[kmoneil/chartshot-cli](https://github.com/kmoneil/chartshot-cli).
+
+```powershell
+scoop install kmoneil/chartshot
+chartshot examples bar > option.json
+chartshot render option.json -o chart.png
+```
+
+On amd64 and arm64. It installs two things: `chartshot.exe`, on your `PATH`
+through Scoop's shims, and chartshot's agent skill, in
+`~\.agents\skills\chartshot` and `~\.claude\skills\chartshot`, written by the
+binary at install as copies, since Windows gives no symlink without asking.
+The skill has the agent run `chartshot skill` for the guide to the chartshot
+it has, and `scoop update chartshot` rewrites both. Nothing else comes with
+it, not even 7-Zip: the release ships a zip, which Scoop extracts on its own.
+
 ## How it stays current
 
-Each hunk, jr and zigvet release tells this repository that it exists, and
+Each hunk, jr, zigvet and chartshot release tells this repository that it exists, and
 its `bump-*.yml` does the rest: it rewrites the manifest's version, URLs and
 digests, reading each digest from the release's own manifest (`SHA256SUMS`
-for hunk and zigvet, `checksums.txt` for jr) and re-deriving it from the
+for hunk and zigvet, `checksums.txt` for jr and chartshot) and re-deriving it from the
 download; verifies that every file carries build provenance from the
 release's workflow, built from the tag; installs the result with Scoop on a
 Windows runner; and only then moves `main`. `scoop.yml` installs each manifest
 the same way on every change.
 
-hunk's and zigvet's bumps never move the manifest back: a tag older than the
+hunk's, zigvet's and chartshot's bumps never move the manifest back: a tag older than the
 version it already carries is refused before anything is downloaded, so a
 release run again on an old tag cannot undo a newer one. Going back on
 purpose is a hand edit.
