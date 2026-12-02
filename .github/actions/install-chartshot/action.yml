@@ -73,6 +73,9 @@ runs:
         if ($option -notmatch '"series"') { throw 'chartshot examples bar printed no option' }
         chartshot validate missing.json 2>&1 | Out-Null
         if ($LASTEXITCODE -ne 2) { throw "chartshot validate missing.json exited $LASTEXITCODE, not 2" }
+        # That 2 was asked for. Left in LASTEXITCODE, pwsh would end the step
+        # with exit 1 after every check here had passed.
+        $global:LASTEXITCODE = 0
 
         # A zip is extracted without 7-Zip, which is why the release ships one.
         if (Test-Path (Join-Path $env:USERPROFILE 'scoop\apps\7zip')) {
