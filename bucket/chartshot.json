@@ -1,0 +1,32 @@
+{
+    "version": "0.1.0",
+    "description": "Charts from JSON as PNG, SVG or a link, drawn by charts.littleguy.dev",
+    "homepage": "https://github.com/kmoneil/chartshot-cli",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/kmoneil/chartshot-cli/releases/download/v0.1.0/chartshot_0.1.0_windows_amd64.zip",
+            "hash": "97a0c1fb6d1504e09b1432fb82d3ccb163dde8956f97dd25ade6857daaf52819",
+            "extract_dir": "chartshot_0.1.0_windows_amd64"
+        },
+        "arm64": {
+            "url": "https://github.com/kmoneil/chartshot-cli/releases/download/v0.1.0/chartshot_0.1.0_windows_arm64.zip",
+            "hash": "3f3100271e3cd6e32af44b6570ab3eb278c15afc516c58443872fef39dad92de",
+            "extract_dir": "chartshot_0.1.0_windows_arm64"
+        }
+    },
+    "bin": "chartshot.exe",
+    "post_install": [
+        "foreach ($folder in '.agents\\skills', '.claude\\skills') {",
+        "    $skills = Join-Path $env:USERPROFILE $folder",
+        "    & \"$dir\\chartshot.exe\" skill --install $skills | Out-Null",
+        "    if ($LASTEXITCODE -ne 0) { throw \"chartshot could not write its skill into $skills\\chartshot\" }",
+        "}"
+    ],
+    "notes": [
+        "chartshot's agent skill is in ~\\.agents\\skills\\chartshot, the cross-agent folder,",
+        "and in ~\\.claude\\skills\\chartshot, where Claude Code reads it, both written by the",
+        "binary they describe. 'scoop update chartshot' rewrites both. 'scoop uninstall",
+        "chartshot' leaves them."
+    ]
+}
