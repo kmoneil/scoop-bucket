@@ -109,18 +109,38 @@ The skill has the agent run `chartshot skill` for the guide to the chartshot
 it has, and `scoop update chartshot` rewrites both. Nothing else comes with
 it, not even 7-Zip: the release ships a zip, which Scoop extracts on its own.
 
+## `platen`
+
+Makes a PDF from HTML and CSS, or from a Liquid template and the JSON data
+that fills it, through [pdf.littleguy.dev](https://pdf.littleguy.dev).
+[kmoneil/platen-cli](https://github.com/kmoneil/platen-cli).
+
+```powershell
+scoop install kmoneil/platen
+platen examples invoice -d invoice
+platen validate invoice
+platen render invoice
+```
+
+On amd64 and arm64. It installs two things, as chartshot's does:
+`platen.exe`, on your `PATH` through Scoop's shims, and platen's agent
+skill, in `~\.agents\skills\platen` and `~\.claude\skills\platen`, written by
+the binary at install as copies. The skill has the agent run `platen skill`
+for the guide to the platen it has, and `scoop update platen` rewrites both.
+No 7-Zip: the release ships a zip.
+
 ## How it stays current
 
-Each hunk, jr, zigvet and chartshot release tells this repository that it exists, and
+Each hunk, jr, zigvet, chartshot and platen release tells this repository that it exists, and
 its `bump-*.yml` does the rest: it rewrites the manifest's version, URLs and
 digests, reading each digest from the release's own manifest (`SHA256SUMS`
-for hunk and zigvet, `checksums.txt` for jr and chartshot) and re-deriving it from the
+for hunk and zigvet, `checksums.txt` for jr, chartshot and platen) and re-deriving it from the
 download; verifies that every file carries build provenance from the
 release's workflow, built from the tag; installs the result with Scoop on a
 Windows runner; and only then moves `main`. `scoop.yml` installs each manifest
 the same way on every change.
 
-hunk's, zigvet's and chartshot's bumps never move the manifest back: a tag older than the
+hunk's, zigvet's, chartshot's and platen's bumps never move the manifest back: a tag older than the
 version it already carries is refused before anything is downloaded, so a
 release run again on an old tag cannot undo a newer one. Going back on
 purpose is a hand edit.
