@@ -129,18 +129,36 @@ the binary at install as copies. The skill has the agent run `platen skill`
 for the guide to the platen it has, and `scoop update platen` rewrites both.
 No 7-Zip: the release ships a zip.
 
+## `zigdep`
+
+Finds uses of names Zig has deprecated or removed, and says what to write
+instead, read from the standard library of the Zig you build with.
+[kmoneil/zigdep](https://github.com/kmoneil/zigdep).
+
+```powershell
+scoop install kmoneil/zigdep
+zigdep --version
+zigdep build.zig src
+```
+
+On amd64 and arm64. It installs one thing, `zigdep.exe`, on your `PATH`
+through Scoop's shims. It asks the `zig` on your `PATH` where its standard
+library is, so there is nothing to configure;
+[Which Zig](https://kmoneil.github.io/zigdep/zig-versions.html) says how to
+name another, and what it does with none.
+
 ## How it stays current
 
-Each hunk, jr, zigvet, chartshot and platen release tells this repository that it exists, and
+Each hunk, jr, zigvet, chartshot, platen and zigdep release tells this repository that it exists, and
 its `bump-*.yml` does the rest: it rewrites the manifest's version, URLs and
 digests, reading each digest from the release's own manifest (`SHA256SUMS`
-for hunk and zigvet, `checksums.txt` for jr, chartshot and platen) and re-deriving it from the
+for hunk, zigvet and zigdep, `checksums.txt` for jr, chartshot and platen) and re-deriving it from the
 download; verifies that every file carries build provenance from the
 release's workflow, built from the tag; installs the result with Scoop on a
 Windows runner; and only then moves `main`. `scoop.yml` installs each manifest
 the same way on every change.
 
-hunk's, zigvet's, chartshot's and platen's bumps never move the manifest back: a tag older than the
+hunk's, zigvet's, chartshot's, platen's and zigdep's bumps never move the manifest back: a tag older than the
 version it already carries is refused before anything is downloaded, so a
 release run again on an old tag cannot undo a newer one. Going back on
 purpose is a hand edit.

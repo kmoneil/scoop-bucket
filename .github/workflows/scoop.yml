@@ -6,8 +6,8 @@ name: scoop
 # real Scoop on a Windows runner and runs what it installed, on every change.
 #
 # The steps are in .github/actions/install-hunk, install-jr,
-# install-zigvet, install-chartshot and install-platen, because each bump workflow asks the
-# same question of a manifest it has just rewritten.
+# install-zigvet, install-chartshot, install-platen and install-zigdep, because
+# each bump workflow asks the same question of a manifest it has just rewritten.
 
 on:
   push:
@@ -60,3 +60,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/install-platen
+
+  install-zigdep:
+    name: install zigdep with Scoop
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/install-zigdep

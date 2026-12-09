@@ -1,0 +1,78 @@
+name: install zigdep with Scoop
+description: >
+  On a Windows runner: install Scoop, install zigdep from this checkout's
+  bucket/zigdep.json, check that what it installed is the version asked for
+  and does what zigdep is for, and check that uninstalling removes it.
+
+# One definition of "the manifest works", for the two callers that ask it:
+# scoop.yml, of a change somebody pushed, and bump-zigdep.yml, of a manifest a
+# script has just rewritten. It is install-zigvet, asking what zigdep is for
+# in place of what zigvet is.
+
+inputs:
+  expect-version:
+    description: >
+      The version zigdep must report. Empty means whatever the manifest says,
+      which is all scoop.yml can ask. A bump knows the answer before it starts,
+      which is how it catches a manifest that is not the one it meant to
+      verify.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: install Scoop
+      shell: pwsh
+      run: |
+        # The runners are administrators, and Scoop's installer refuses one
+        # unless told it may.
+        Invoke-Expression "& {$(Invoke-RestMethod https://get.scoop.sh)} -RunAsAdmin"
+        Join-Path $env:USERPROFILE 'scoop\shims' | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+
+    - name: install zigdep from this checkout
+      shell: pwsh
+      run: scoop install (Resolve-Path bucket\zigdep.json).Path
+
+    - name: what it installed
+      shell: pwsh
+      env:
+        WANT: ${{ inputs.expect-version }}
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $manifest = Get-Content bucket\zigdep.json -Raw | ConvertFrom-Json
+        $want = if ($env:WANT) { $env:WANT } else { $manifest.version }
+        if ($manifest.version -ne $want) {
+          throw "bucket/zigdep.json says $($manifest.version), and $want was asked for"
+        }
+        $got = zigdep --version
+        if ($got -ne "zigdep $want") { throw "zigdep --version said '$got', not 'zigdep $want'" }
+
+        # What the tool is for, with no network and no Zig installed: --zig
+        # judges the code against a release of the history zigdep embeds,
+        # which needs no standard library. A name Zig 0.17.1 deprecated is
+        # reported with what to write instead, exit 1, and the same code
+        # written with that is not. It is the test kmoneil/homebrew-tap's
+        # formula runs. With no zig to ask, zigdep says so on stderr, which
+        # goes to the log: what is held is stdout and the exit status.
+        Push-Location $env:RUNNER_TEMP
+        Set-Content -Path old.zig -NoNewline -Value "const std = @import(`"std`");`n`npub fn f(text: []const u8) ?usize {`n    return std.mem.indexOf(u8, text, `"a`");`n}`n"
+        Set-Content -Path new.zig -NoNewline -Value "const std = @import(`"std`");`n`npub fn f(text: []const u8) ?usize {`n    return std.mem.find(u8, text, `"a`");`n}`n"
+        $reported = zigdep --zig 0.17.1 old.zig
+        if ($LASTEXITCODE -ne 1) { throw "zigdep exited $LASTEXITCODE on a deprecated name, not 1" }
+        if (-not ($reported -match '^old\.zig:4:\d+: deprecated: std\.mem\.indexOf, use std\.mem\.find$')) {
+          throw "zigdep reported '$reported'"
+        }
+        $quiet = zigdep --zig 0.17.1 new.zig
+        if ($LASTEXITCODE -ne 0) { throw "zigdep exited $LASTEXITCODE on the name that replaced it: '$quiet'" }
+        if ($quiet) { throw "zigdep reported '$quiet' on the name that replaced it" }
+        Pop-Location
+        "zigdep $want from $((Get-Command zigdep).Source), and it reports a deprecated name"
+
+    - name: uninstalling removes it
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        scoop uninstall zigdep
+        if (Get-Command zigdep -ErrorAction SilentlyContinue) { throw 'zigdep is still on the PATH' }
+        'uninstalled'
