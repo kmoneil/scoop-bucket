@@ -1,18 +1,18 @@
 {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "PDFs from HTML and CSS, or a template and its data, drawn by pdf.littleguy.dev",
     "homepage": "https://github.com/kmoneil/platen-cli",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/kmoneil/platen-cli/releases/download/v0.1.0/platen_0.1.0_windows_amd64.zip",
-            "hash": "e7b27426880330a986672de8ada14212522fdfbe8c28ca585cfc2fc4b7220d39",
-            "extract_dir": "platen_0.1.0_windows_amd64"
+            "url": "https://github.com/kmoneil/platen-cli/releases/download/v0.1.1/platen_0.1.1_windows_amd64.zip",
+            "hash": "2be23b2091d61c2df8a6d642e8b396ea9a3c1e465d43cd36d54ca4b09d546917",
+            "extract_dir": "platen_0.1.1_windows_amd64"
         },
         "arm64": {
-            "url": "https://github.com/kmoneil/platen-cli/releases/download/v0.1.0/platen_0.1.0_windows_arm64.zip",
-            "hash": "1f5c0f5d8a20d9585bb9387b4c3fd302794fcb21e8079b44cc1bbb396723034d",
-            "extract_dir": "platen_0.1.0_windows_arm64"
+            "url": "https://github.com/kmoneil/platen-cli/releases/download/v0.1.1/platen_0.1.1_windows_arm64.zip",
+            "hash": "d61a143d4925d3bb3588acfd7960f0c2c63c0661c265f3a7929454a0a232d995",
+            "extract_dir": "platen_0.1.1_windows_arm64"
         }
     },
     "bin": "platen.exe",
