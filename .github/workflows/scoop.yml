@@ -8,6 +8,9 @@ name: scoop
 # The steps are in .github/actions/install-hunk, install-jr,
 # install-zigvet, install-chartshot, install-platen and install-zigdep, because
 # each bump workflow asks the same question of a manifest it has just rewritten.
+#
+# rerun.yml names this workflow and each bump-<app>.yml, so a new app's bump
+# workflow is added to its list too.
 
 on:
   push:
