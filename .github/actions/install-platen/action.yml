@@ -1,0 +1,99 @@
+name: install platen with Scoop
+description: >
+  On a Windows runner: install Scoop, install platen from this checkout's
+  bucket/platen.json, check what that installed, and check that
+  uninstalling leaves the skill where the manifest's notes say it stays.
+
+# One definition of "the manifest works", for the two callers that ask it:
+# scoop.yml, of a change somebody pushed, and bump-platen.yml, of a
+# manifest a script has just rewritten. install-jr is the same for jr.
+
+inputs:
+  expect-version:
+    description: >
+      The version platen must report. Empty means whatever the manifest
+      says, which is all scoop.yml can ask. A bump knows the answer before it
+      starts, which is how it catches a manifest that is not the one it meant
+      to verify.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: install Scoop
+      shell: pwsh
+      run: |
+        # The runners are administrators, and Scoop's installer refuses one
+        # unless told it may.
+        if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
+          Invoke-Expression "& {$(Invoke-RestMethod https://get.scoop.sh)} -RunAsAdmin"
+        }
+        Join-Path $env:USERPROFILE 'scoop\shims' | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+
+    - name: install platen from this checkout
+      shell: pwsh
+      run: scoop install (Resolve-Path bucket\platen.json).Path
+
+    - name: what it installed
+      shell: pwsh
+      env:
+        WANT: ${{ inputs.expect-version }}
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $manifest = Get-Content bucket\platen.json -Raw | ConvertFrom-Json
+        $want = if ($env:WANT) { $env:WANT } else { $manifest.version }
+        if ($manifest.version -ne $want) {
+          throw "bucket/platen.json says $($manifest.version), and $want was asked for"
+        }
+
+        # The same assertion the release makes of every tag: the binary reports
+        # the version it was installed as.
+        $got = (platen version --json | ConvertFrom-Json).build.version
+        if ($got -ne $want) { throw "platen version reports '$got', not $want" }
+
+        # The skill is written by the binary at install, into both folders, so
+        # each has to be what the binary writes. Compared against a fresh
+        # --install rather than a redirect, which PowerShell would re-encode.
+        $fresh = Join-Path $env:RUNNER_TEMP 'platen-skill'
+        platen skill --install $fresh | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'platen skill --install could not write a fresh copy' }
+        $want_hash = (Get-FileHash (Join-Path $fresh 'platen\SKILL.md')).Hash
+        foreach ($folder in '.agents\skills', '.claude\skills') {
+          $installed = Join-Path $env:USERPROFILE "$folder\platen\SKILL.md"
+          if (-not (Test-Path $installed)) { throw "the install wrote no $installed" }
+          if ((Get-FileHash $installed).Hash -ne $want_hash) {
+            throw "$installed is not what platen skill --install writes"
+          }
+        }
+
+        # What the tool is for, without the network: a request to start from,
+        # built in for when the server cannot be asked (PLATEN_URL points at
+        # nothing), and exit 2 for a file that cannot be read, with nothing
+        # sent.
+        $env:PLATEN_URL = 'http://127.0.0.1:9'
+        $request = platen examples invoice 2>$null | Out-String
+        if ($request -notmatch '"html"') { throw 'platen examples invoice printed no request' }
+        platen validate missing.json 2>&1 | Out-Null
+        if ($LASTEXITCODE -ne 2) { throw "platen validate missing.json exited $LASTEXITCODE, not 2" }
+        Remove-Item Env:PLATEN_URL
+        # That 2 was asked for. Left in LASTEXITCODE, pwsh would end the step
+        # with exit 1 after every check here had passed.
+        $global:LASTEXITCODE = 0
+
+        # A zip is extracted without 7-Zip, which is why the release ships one.
+        if (Test-Path (Join-Path $env:USERPROFILE 'scoop\apps\7zip')) {
+          throw 'Scoop installed 7-Zip to install platen'
+        }
+        "platen $got from $((Get-Command platen).Source), its skill in both folders, and no 7-Zip"
+
+    - name: uninstalling leaves the skill
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        scoop uninstall platen
+        if (Get-Command platen -ErrorAction SilentlyContinue) { throw 'platen is still on the PATH' }
+        if (-not (Test-Path (Join-Path $env:USERPROFILE '.claude\skills\platen\SKILL.md'))) {
+          throw 'uninstalling removed the skill, which the notes say it leaves'
+        }
+        'uninstalled, and the skill stays, as the notes say'
