@@ -158,6 +158,11 @@ release's workflow, built from the tag; installs the result with Scoop on a
 Windows runner; and only then moves `main`. `scoop.yml` installs each manifest
 the same way on every change.
 
+GitHub sometimes has no runner to give a job: it waits about 15 minutes,
+then ends cancelled with no step run. `rerun.yml` re-runs the failed jobs of
+a scoop or bump run whose every failure is that, up to four times, and leaves
+any other failure alone.
+
 hunk's, zigvet's, chartshot's, platen's and zigdep's bumps never move the manifest back: a tag older than the
 version it already carries is refused before anything is downloaded, so a
 release run again on an old tag cannot undo a newer one. Going back on
