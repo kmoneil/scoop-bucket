@@ -1,5 +1,5 @@
 {
-    "version": "0.3.61",
+    "version": "0.3.62",
     "description": "Transactional multi-file text editor for coding agents",
     "homepage": "https://github.com/kmoneil/hunk",
     "license": "Apache-2.0",
@@ -9,22 +9,22 @@
     "architecture": {
         "64bit": {
             "url": [
-                "https://github.com/kmoneil/hunk/releases/download/v0.3.61/hunk-windows-amd64.exe#/hunk.exe",
-                "https://github.com/kmoneil/hunk/releases/download/v0.3.61/hunk-skill.tar.gz#/skill.download"
+                "https://github.com/kmoneil/hunk/releases/download/v0.3.62/hunk-windows-amd64.exe#/hunk.exe",
+                "https://github.com/kmoneil/hunk/releases/download/v0.3.62/hunk-skill.tar.gz#/skill.download"
             ],
             "hash": [
-                "10627921ee6225d2d8db11e9a6b4c9809b4f1d582f2263b1cbd27b5b4380b246",
-                "26c866aff41a560fcd006d3a83f6be3bb0a8088eca1664dfb8734bb454ea5c99"
+                "146a445c3fe62b9f06b474df47df70d852608bf95771a6cd12ec93b766a158c5",
+                "458395e47ecb4b32d8713f7bb82b99f1797708d79a846a2b403ef3a8554a9f29"
             ]
         },
         "arm64": {
             "url": [
-                "https://github.com/kmoneil/hunk/releases/download/v0.3.61/hunk-windows-arm64.exe#/hunk.exe",
-                "https://github.com/kmoneil/hunk/releases/download/v0.3.61/hunk-skill.tar.gz#/skill.download"
+                "https://github.com/kmoneil/hunk/releases/download/v0.3.62/hunk-windows-arm64.exe#/hunk.exe",
+                "https://github.com/kmoneil/hunk/releases/download/v0.3.62/hunk-skill.tar.gz#/skill.download"
             ],
             "hash": [
-                "ffca6a0db4e48d3c06deee6642459136e6a15a28881e10b0112723f79be6c4e5",
-                "26c866aff41a560fcd006d3a83f6be3bb0a8088eca1664dfb8734bb454ea5c99"
+                "afb8e8ff9f0b7819d33082e8907e171d12c4a38a5c5fdf805f9ecdf15492cf21",
+                "458395e47ecb4b32d8713f7bb82b99f1797708d79a846a2b403ef3a8554a9f29"
             ]
         }
     },
