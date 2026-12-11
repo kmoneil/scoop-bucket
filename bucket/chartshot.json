@@ -1,18 +1,18 @@
 {
-    "version": "0.3.2",
+    "version": "0.4.1",
     "description": "Charts from JSON as PNG, SVG or a link, drawn by charts.littleguy.dev",
     "homepage": "https://github.com/kmoneil/chartshot-cli",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/kmoneil/chartshot-cli/releases/download/v0.3.2/chartshot_0.3.2_windows_amd64.zip",
-            "hash": "2ca0ecafb40340f110ec0f83e83c94b09f80a795e87375912ac57a0c6beff862",
-            "extract_dir": "chartshot_0.3.2_windows_amd64"
+            "url": "https://github.com/kmoneil/chartshot-cli/releases/download/v0.4.1/chartshot_0.4.1_windows_amd64.zip",
+            "hash": "860a6fa71f281c0120e965b35bb38db3afc11a04276fbf7f0ae9cc1e62e44c0e",
+            "extract_dir": "chartshot_0.4.1_windows_amd64"
         },
         "arm64": {
-            "url": "https://github.com/kmoneil/chartshot-cli/releases/download/v0.3.2/chartshot_0.3.2_windows_arm64.zip",
-            "hash": "698836a5aac324a49c4368af7a03d5ee8fc6eeed3793db9457be64e73b376746",
-            "extract_dir": "chartshot_0.3.2_windows_arm64"
+            "url": "https://github.com/kmoneil/chartshot-cli/releases/download/v0.4.1/chartshot_0.4.1_windows_arm64.zip",
+            "hash": "d902ec031001aa131130e0b504f48ebbf965e752c08a14653580b7731352b4e8",
+            "extract_dir": "chartshot_0.4.1_windows_arm64"
         }
     },
     "bin": "chartshot.exe",
