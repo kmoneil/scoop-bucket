@@ -1,18 +1,18 @@
 {
-    "version": "0.27.1",
+    "version": "0.27.2",
     "description": "Jira client whose output is a versioned contract, for scripts and agents",
     "homepage": "https://github.com/kmoneil/jr",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/kmoneil/jr/releases/download/v0.27.1/jr-full_0.27.1_windows_amd64.zip",
-            "hash": "4b3127c9de4bf56df2067460646f6593030a93c4a0a15f15e36187a8f5a93b64",
-            "extract_dir": "jr-full_0.27.1_windows_amd64"
+            "url": "https://github.com/kmoneil/jr/releases/download/v0.27.2/jr-full_0.27.2_windows_amd64.zip",
+            "hash": "d47190af8edad673f7548e6f0761b2ccd959c1f29804f40c32e747e2d7fbe223",
+            "extract_dir": "jr-full_0.27.2_windows_amd64"
         },
         "arm64": {
-            "url": "https://github.com/kmoneil/jr/releases/download/v0.27.1/jr-full_0.27.1_windows_arm64.zip",
-            "hash": "8a041dc5bcd49f2cbbd10c6d6ae58e0477a6873149627750f7d8908822a2b0a7",
-            "extract_dir": "jr-full_0.27.1_windows_arm64"
+            "url": "https://github.com/kmoneil/jr/releases/download/v0.27.2/jr-full_0.27.2_windows_arm64.zip",
+            "hash": "418a82b51c245f1b26258b1b3496a321be98e2d246f281778d1b931309959071",
+            "extract_dir": "jr-full_0.27.2_windows_arm64"
         }
     },
     "bin": "jr.exe",
