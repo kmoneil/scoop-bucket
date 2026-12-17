@@ -1,23 +1,23 @@
 {
-    "version": "0.3.0",
+    "version": "0.3.1",
     "description": "Finds uses of names Zig has deprecated or removed, with what to use instead",
     "homepage": "https://github.com/kmoneil/zigdep",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
             "url": [
-                "https://github.com/kmoneil/zigdep/releases/download/v0.3.0/zigdep-windows-amd64.exe#/zigdep.exe"
+                "https://github.com/kmoneil/zigdep/releases/download/v0.3.1/zigdep-windows-amd64.exe#/zigdep.exe"
             ],
             "hash": [
-                "fefad373fabea3cca599705534fdb15ecf48ba7fded5c4ee4f1c1c45850a85ab"
+                "e6b46fd14304f86e792eb32dc7f2c89647317596dae588d4f398d13d31f09695"
             ]
         },
         "arm64": {
             "url": [
-                "https://github.com/kmoneil/zigdep/releases/download/v0.3.0/zigdep-windows-arm64.exe#/zigdep.exe"
+                "https://github.com/kmoneil/zigdep/releases/download/v0.3.1/zigdep-windows-arm64.exe#/zigdep.exe"
             ],
             "hash": [
-                "31ac638de121896942e5703ee077ab94ccceea4e98ab9df2e2a1443901dc027c"
+                "6f82d260fdd5492885b5173d5f20c709dce4f0bc7f5d941ef997edb3d2591e6e"
             ]
         }
     },
