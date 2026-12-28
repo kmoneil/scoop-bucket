@@ -1,23 +1,23 @@
 {
-    "version": "0.73.0",
+    "version": "0.74.0",
     "description": "Things Zig compiles that are wrong",
     "homepage": "https://github.com/kmoneil/zigvet",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
             "url": [
-                "https://github.com/kmoneil/zigvet/releases/download/v0.73.0/zigvet-windows-amd64.exe#/zigvet.exe"
+                "https://github.com/kmoneil/zigvet/releases/download/v0.74.0/zigvet-windows-amd64.exe#/zigvet.exe"
             ],
             "hash": [
-                "830fc324753e13aa54c76fccdcc9fae96726e06bddc0e9c086c79de4f9288977"
+                "63471459f2573e06364ad5cea5848e03b4f45c6b0d39de7d2aa639527734d423"
             ]
         },
         "arm64": {
             "url": [
-                "https://github.com/kmoneil/zigvet/releases/download/v0.73.0/zigvet-windows-arm64.exe#/zigvet.exe"
+                "https://github.com/kmoneil/zigvet/releases/download/v0.74.0/zigvet-windows-arm64.exe#/zigvet.exe"
             ],
             "hash": [
-                "00a1ae8ca0021e6493eaa0c330f446039cef386440fa3f0a4cb329fa327810d1"
+                "c55118fef1d14db0892a92ad05625e626f3de6fcdb3ba8ab4aca71d2db666b3d"
             ]
         }
     },
